@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Новый пост</title>
+</head>
+<body>
+    <h1>Создать новый пост</h1>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+
+        {# Общие ошибки формы (например, «поле обязательно») #}
+        {% if form.non_field_errors %}
+            <div style="color: red;">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        {# Поля в цикле — гибко и без дублирования #}
+        {% for field in form %}
+            <div style="margin-bottom: 15px;">
+                <label for="{{ field.id_for_label }}">{{ field.label }}:</label><br>
+                {{ field }}
+
+                {# Ошибки конкретного поля #}
+                {% if field.errors %}
+                    <div style="color: red;">{{ field.errors }}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <button type="submit">Опубликовать</button>
+        <a href="{% url 'home' %}">Отмена</a>
+    </form>
+</body>
+</html>

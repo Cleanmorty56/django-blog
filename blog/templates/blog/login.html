@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><title>Вход</title></head>
+<body>
+    <h2>Вход на сайт</h2>
+
+    {# Сообщение о неверных данных #}
+    {% if form.errors %}
+        <p style="color: red;">Неверное имя пользователя или пароль.</p>
+    {% endif %}
+
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Войти</button>
+    </form>
+
+    <!-- Добавляем эту строку -->
+    <p>Нет аккаунта? <a href="{% url 'signup' %}">Зарегистрироваться</a></p>
+</body>
+</html>
